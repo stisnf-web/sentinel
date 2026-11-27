@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Anti-Penyadapan — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="anti-surveillance">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="eye"></span> Anti-Surveillance &amp; Anti-Tapping Analyzer</h1>
+          <div class="ph-sub">Pemeriksaan indikasi penyadapan: aplikasi berisiko, izin berlebihan, akses kamera/mikrofon (bila tersedia), aktivitas jaringan dari data diagnostik, akses akun tidak dikenal, dan konfigurasi keamanan perangkat.</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btn-as-diag"><span data-icon="cpu"></span> Diagnostik Browser</button>
+          <button class="btn btn-primary" id="btn-as-analyze"><span data-icon="radar"></span> Analisis Indikator</button>
+          <button class="btn" id="btn-as-save"><span data-icon="save"></span> Simpan Hasil</button>
+        </div>
+      </div>
+
+      <div class="banner bn-warn"><span data-icon="warn"></span><div>
+        <b>Kejujuran analisis:</b> aplikasi berbasis browser <b>tidak dapat mendeteksi seluruh penyadapan, spyware, atau malware</b> pada tingkat sistem operasi. Modul ini menilai <b>indikator kompromi (Indicators of Compromise)</b> dari jawaban Anda + diagnostik yang sah. Untuk pemeriksaan tingkat sistem, gunakan Play Protect (Android), Safety Check (iOS), atau antivirus tepercaya. Aplikasi ini TIDAK melakukan penyadapan balik atau pemantauan perangkat orang lain.
+      </div></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tab-check">Pemeriksaan Mandiri</button>
+        <button class="tab" data-tab="tab-diag">Diagnostik Browser</button>
+        <button class="tab" data-tab="tab-guides">Panduan Perangkat</button>
+      </div>
+
+      <section id="tab-check" class="tab-panel active">
+        <div id="as-checklist"></div>
+        <div id="as-result" class="mt-2"></div>
+      </section>
+
+      <section id="tab-diag" class="tab-panel">
+        <div id="as-diag">
+          <div class="card"><div class="loading-block"><div class="spin"></div>Klik "Diagnostik Browser" untuk memulai pemeriksaan yang sah...</div></div>
+        </div>
+      </section>
+
+      <section id="tab-guides" class="tab-panel">
+        <div id="as-guides"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Pemeriksaan indikasi, bukan deteksi spyware tingkat sistem</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/security.js"></script>
+</body>
+</html>

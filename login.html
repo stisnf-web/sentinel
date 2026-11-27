@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Masuk — SENTINEL SECURITY INTELLIGENCE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-body" data-public="true" data-auth-only="true" data-allow-logged-in="true">
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="row between mb-2">
+        <div class="auth-brand" style="margin-bottom:0">
+          <img src="assets/images/logo.svg" alt="Logo aplikasi" data-brand-logo>
+          <div>
+            <div class="brand-name" data-brand-name>SENTINEL</div>
+            <div class="brand-sub" data-brand-sub="Security Intelligence">Security Intelligence</div>
+          </div>
+        </div>
+        <span class="badge b-yellow hidden" id="auth-mode-chip">DEMO MODE</span>
+      </div>
+
+      <h1 class="auth-title">Masuk ke akun Anda</h1>
+      <p class="auth-desc">Pusat analisis intelijen keamanan digital pribadi Anda.</p>
+
+      <div class="banner bn-danger hidden" id="login-err" role="alert"></div>
+
+      <!-- ===== FORM LOGIN ===== -->
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" class="input" placeholder="nama@email.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="row" style="gap:0;flex-wrap:nowrap">
+            <input type="password" id="login-password" class="input" placeholder="Password Anda" autocomplete="current-password" required style="border-radius:10px 0 0 10px">
+            <button type="button" class="btn btn-outline" data-toggle-pw="login-password" title="Tampilkan/sembunyikan password" style="border-radius:0 10px 10px 0;border-left:none;padding:10px 12px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="row between mb-2">
+          <a href="#" data-auth-show="form-reset" class="small">Lupa password?</a>
+          <a href="index.html" class="small text-muted">← Beranda</a>
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primary btn-block">Masuk</button>
+        <p class="auth-foot">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+      </form>
+
+      <!-- ===== FORM RESET STEP 1 ===== -->
+      <form id="reset-form" class="auth-form hidden" novalidate>
+        <h3 style="margin-bottom:4px">Reset password</h3>
+        <p class="auth-desc">Masukkan email akun Anda. Kami akan mengirim instruksi reset password.</p>
+        <div class="field">
+          <label for="reset-email" class="req">Email</label>
+          <input type="email" id="reset-email" class="input" placeholder="nama@email.com" required>
+        </div>
+        <button type="submit" id="btn-reset" class="btn btn-primary btn-block">Kirim instruksi reset</button>
+        <p class="auth-foot"><a href="#" data-auth-show="form-login">← Kembali ke login</a></p>
+      </form>
+
+      <!-- ===== FORM RESET STEP 2 (mode demo) ===== -->
+      <form id="reset-form-2" class="auth-form hidden" novalidate>
+        <h3 style="margin-bottom:4px">Password baru</h3>
+        <p class="auth-desc">Kode reset demo Anda: <code id="demo-reset-code" style="color:var(--cyan)">—</code></p>
+        <div class="field">
+          <label for="reset-code" class="req">Kode reset</label>
+          <input type="text" id="reset-code" class="input mono" required>
+        </div>
+        <div class="field">
+          <label for="reset-new" class="req">Password baru</label>
+          <input type="password" id="reset-new" class="input" required>
+        </div>
+        <div class="field">
+          <label for="reset-new2" class="req">Konfirmasi password baru</label>
+          <input type="password" id="reset-new2" class="input" required>
+        </div>
+        <button type="submit" id="btn-reset-confirm" class="btn btn-primary btn-block">Simpan password baru</button>
+        <p class="auth-foot"><a href="#" data-auth-show="form-login">← Kembali ke login</a></p>
+      </form>
+
+      <!-- ===== FORM PASSWORD BARU (tautan email Supabase) ===== -->
+      <form id="form-newpass" class="auth-form hidden" onsubmit="return false" novalidate>
+        <h3 style="margin-bottom:4px">Buat password baru</h3>
+        <p class="auth-desc">Masukkan password baru untuk akun Anda.</p>
+        <div class="banner bn-danger hidden" id="newpass-err" role="alert"></div>
+        <div class="field">
+          <label for="newpass-1" class="req">Password baru</label>
+          <input type="password" id="newpass-1" class="input" required>
+        </div>
+        <div class="field">
+          <label for="newpass-2" class="req">Konfirmasi password baru</label>
+          <input type="password" id="newpass-2" class="input" required>
+        </div>
+        <button type="button" id="btn-newpass" class="btn btn-primary btn-block">Simpan password</button>
+      </form>
+
+      <div class="demo-note hidden" id="demo-note">
+        <b>Mode demo aktif</b> — akun uji coba:<br>
+        <code>demo@sentinel.id</code> / <code>demo1234</code> (USER)<br>
+        <code>admin@sentinel.id</code> / <code>admin1234</code> (SUPER ADMIN)<br>
+        <span class="tiny">Isi config.js dengan kredensial Supabase untuk mode production.</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-zone"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

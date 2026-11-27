@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>SENTINEL SECURITY INTELLIGENCE — Perlindungan Digital Pribadi</title>
+  <meta name="description" content="Platform keamanan digital pribadi: analisis intelijen keamanan, deteksi ancaman, perlindungan privasi, dan edukasi anti-penyadapan.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="landing-body" data-public="true">
+
+<header style="position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(7,11,20,.8);border-bottom:1px solid var(--border)">
+  <div class="row between" style="max-width:1200px;margin:0 auto;padding:12px 22px">
+    <div class="row" style="gap:11px">
+      <img src="assets/images/logo.svg" alt="Logo aplikasi" data-brand-logo width="38" height="38">
+      <div><b style="letter-spacing:.05em" data-brand-name>SENTINEL</b><div class="tiny text-muted" style="letter-spacing:.24em" data-brand-sub="SECURITY INTELLIGENCE">SECURITY INTELLIGENCE</div></div>
+    </div>
+    <nav class="row" style="gap:8px">
+      <span class="badge b-yellow hidden" id="landing-demo">DEMO MODE</span>
+      <a class="btn btn-ghost" href="knowledge-center.html" data-auth-cta data-auth-guest="login.html">Pengetahuan</a>
+      <a class="btn" href="login.html" data-guest-only>Masuk</a>
+      <a class="btn btn-primary" href="login.html" data-auth-cta data-auth-guest="login.html">Masuk / Dashboard</a>
+      <a class="btn btn-green" href="register.html" data-guest-only>Daftar</a>
+    </nav>
+  </div>
+</header>
+
+<main style="position:relative;z-index:1">
+  <!-- HERO -->
+  <section style="max-width:1200px;margin:0 auto;padding:72px 22px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center" class="landing-hero">
+    <div>
+      <span class="badge b-cyan">CYBER SECURITY COMMAND CENTER</span>
+      <h1 style="font-size:2.6rem;margin:16px 0 12px;line-height:1.15">Pusat Intelijen<br>Keamanan Digital <span style="background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent">Pribadi Anda</span></h1>
+      <p class="text-muted" style="font-size:1.05rem;max-width:520px">Analisis pesan mencurigakan, pemindaian tautan berbahaya, pemeriksaan indikasi penyadapan, audit aplikasi, keamanan akun, analisis file, dan asisten AI keamanan — dalam satu dashboard dengan perlindungan data berbasis Row Level Security.</p>
+      <div class="btn-group mt-3">
+        <a class="btn btn-primary" href="register.html" data-guest-only style="padding:12px 24px;font-size:1rem">Mulai Gratis</a>
+        <a class="btn btn-green" href="login.html" data-auth-cta data-auth-guest="login.html" style="padding:12px 24px;font-size:1rem" data-logged-in-only>Buka Dashboard</a>
+        <a class="btn" href="login.html" style="padding:12px 24px;font-size:1rem" data-guest-only>Sudah punya akun?</a>
+      </div>
+      <div class="row mt-3 small text-muted">
+        <span class="row" style="gap:6px"><span class="status-dot d-green"></span> Tanpa penyimpanan password</span>
+        <span class="row" style="gap:6px"><span class="status-dot d-green"></span> RLS per pengguna</span>
+        <span class="row" style="gap:6px"><span class="status-dot d-green"></span> Responsif mobile &amp; desktop</span>
+      </div>
+    </div>
+    <div class="card pad-lg" style="box-shadow:var(--shadow)">
+      <div class="card-head"><h3><span data-icon="radar"></span> Security Health Score</h3><span class="badge b-green">LIVE</span></div>
+      <div class="gauge-wrap">
+        <div class="gauge">
+          <svg width="190" height="190" viewBox="0 0 190 190">
+            <circle cx="95" cy="95" r="80" fill="none" stroke="var(--panel-3)" stroke-width="14"/>
+            <circle cx="95" cy="95" r="80" fill="none" stroke="var(--green)" stroke-width="14" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="90"/>
+          </svg>
+          <div class="g-val"><div class="g-num">82</div><div class="g-cap">dari 100</div></div>
+        </div>
+        <div class="cs-state" style="color:var(--green);margin-top:10px">GREEN — SECURE</div>
+        <div class="tiny text-muted">Contoh tampilan skor dari Command Center Anda</div>
+      </div>
+      <div class="score-bars mt-2">
+        <div class="sb-row"><span class="sb-name">Pesan &amp; komunikasi</span><div class="meter"><span class="m-green" style="width:88%"></span></div><span class="mono small">88</span></div>
+        <div class="sb-row"><span class="sb-name">Tautan &amp; situs web</span><div class="meter"><span class="m-green" style="width:90%"></span></div><span class="mono small">90</span></div>
+        <div class="sb-row"><span class="sb-name">Akun &amp; autentikasi</span><div class="meter"><span class="m-cyan" style="width:70%"></span></div><span class="mono small">70</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITUR -->
+  <section style="max-width:1200px;margin:0 auto;padding:30px 22px 50px">
+    <h2 style="text-align:center;margin-bottom:8px">12 Modul Keamanan Terintegrasi</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:30px">Semua data tersimpan di database Anda sendiri (Supabase) dengan isolasi per pengguna.</p>
+    <div class="grid grid-4">
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="radar"></span><b>Command Center</b></div><p class="small text-muted">Health score, KPI ancaman, grafik tren, riwayat peringatan, dan aktivitas pemeriksaan.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="eye"></span><b>Anti-Penyadapan</b></div><p class="small text-muted">Indikator kompromi perangkat, izin berlebihan, diagnostik sah, dan panduan Android/iOS.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="message"></span><b>Analisis Pesan</b></div><p class="small text-muted">Phishing, social engineering, OTP, investasi, pemerasan — dengan alasan per temuan.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="link"></span><b>Pemindai Tautan</b></div><p class="small text-muted">Typosquatting, TLD berisiko, penyingkat URL, kata kunci phishing, anatomi URL.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="app"></span><b>Audit Aplikasi</b></div><p class="small text-muted">Izin berlebihan, kombinasi berbahaya, indikasi aplikasi palsu, panduan pemeriksaan.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="wifi"></span><b>Monitor Jaringan</b></div><p class="small text-muted">HTTPS, IP publik, DNS terenkripsi (DoH), kebocoran WebRTC, skor Wi-Fi publik.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="key"></span><b>Keamanan Akun</b></div><p class="small text-muted">2FA, penguji password lokal (k-anonymity), checklist, panduan pemulihan akun.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="file"></span><b>Analisis File</b></div><p class="small text-muted">SHA-256, magic bytes, makro Office, JS/Launch PDF, entropi, reputasi VirusTotal.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="bot"></span><b>SENTINEL AI</b></div><p class="small text-muted">Asisten keamanan yang memisahkan FAKTA / INDIKASI / ASUMSI dengan disiplin bukti.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="clipboard"></span><b>Laporan Insiden</b></div><p class="small text-muted">Kronologi, bukti, status penanganan, export PDF &amp; Excel untuk pelaporan resmi.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="bell"></span><b>Pusat Peringatan</b></div><p class="small text-muted">6 kategori alert dengan tingkat risiko, rekomendasi, dan status tindak lanjut.</p></div>
+      <div class="card"><div class="row mb-1" style="gap:10px"><span class="kpi-icon" style="width:36px;height:36px" data-icon="book"></span><b>Pusat Pengetahuan</b></div><p class="small text-muted">10 materi edukasi: penyadapan, WhatsApp, Telegram, email, phishing, rekening, dan lainnya.</p></div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section style="max-width:1000px;margin:0 auto;padding:20px 22px 60px">
+    <h2 style="text-align:center;margin-bottom:26px">Cara Kerja</h2>
+    <div class="grid grid-3">
+      <div class="card"><b style="color:var(--cyan)">1 · Daftar &amp; Hubungkan</b><p class="small text-muted">Buat akun. Untuk database penuh, isi Supabase URL &amp; anon key di <code>assets/js/config.js</code>. Tanpa konfigurasi, aplikasi berjalan dalam Mode Demo untuk uji coba.</p></div>
+      <div class="card"><b style="color:var(--cyan)">2 · Periksa &amp; Analisis</b><p class="small text-muted">Jalankan modul analisis sesuai kebutuhan — pesan, tautan, file, perangkat, jaringan, akun. Setiap hasil tersimpan sebagai riwayat &amp; memicu peringatan bila berisiko.</p></div>
+      <div class="card"><b style="color:var(--cyan)">3 · Respons &amp; Dokumentasikan</b><p class="small text-muted">Ikuti rekomendasi SENTINEL AI, kelola alert sampai selesai, buat laporan insiden berformat PDF, dan tingkatkan Health Score Anda.</p></div>
+    </div>
+    <div class="banner bn-warn mt-3"><span data-icon="warn"></span><div><b>Komitmen etika:</b> SENTINEL hanya untuk perlindungan, pemeriksaan, dan analisis keamanan yang sah. Aplikasi ini tidak memfasilitasi penyadapan komunikasi orang lain, pengaksesan perangkat tanpa izin, pengambilan OTP/password, pemasangan spyware, pengaktifan kamera/mikrofon diam-diam, pemata-matai lokasi, atau intersepsi komunikasi pribadi.</div></div>
+  </section>
+
+  <!-- CTA -->
+  <section style="max-width:900px;margin:0 auto;padding:0 22px 80px;text-align:center">
+    <div class="card pad-lg" style="border-color:rgba(34,211,238,.35)">
+      <h2 style="margin-bottom:8px">Amankan Dunia Digital Anda Hari Ini</h2>
+      <p class="text-muted" style="margin-bottom:22px">Gratis untuk penggunaan pribadi. Data milik Anda, di database Anda.</p>
+      <div class="btn-group" style="justify-content:center">
+        <a class="btn btn-primary" href="register.html" data-guest-only style="padding:12px 26px">Buat Akun Sekarang</a>
+        <a class="btn btn-green" href="login.html" data-auth-cta data-auth-guest="login.html" style="padding:12px 26px" data-logged-in-only>Buka Dashboard</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:.8rem;position:relative;z-index:1">
+  <span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Alat bantu perlindungan keamanan yang sah · Bukan antivirus dan bukan alat deteksi spyware tingkat sistem
+</footer>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>SENTINEL AI — Security Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="ai-assistant">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="bot"></span> SENTINEL AI — Security Assistant</h1>
+          <div class="ph-sub">Asisten AI keamanan digital: analisis indikasi penyadapan, pesan penipuan, tautan, rekomendasi keamanan, investigasi insiden, dan panduan respons. Selalu memisahkan FAKTA / INDIKASI / ASUMSI.</div>
+        </div>
+        <div class="row">
+          <span id="ai-backend-badge"></span>
+          <button class="btn" id="btn-ai-reset"><span data-icon="refresh"></span> Percakapan Baru</button>
+        </div>
+      </div>
+
+      <div class="banner bn-info"><span data-icon="info"></span><div>
+        <b>Prinsip SENTINEL AI:</b> tidak pernah menyimpulkan "perangkat Anda disadap" tanpa bukti teknis memadai, tidak pernah meminta password/OTP, dan hasil analisis selalu dapat ditelusuri ke fakta, indikasi, atau asumsi. AI bukan pengganti antivirus atau forensik profesional.
+      </div></div>
+
+      <div class="card pad-lg" style="padding:0;overflow:hidden">
+        <div class="chat-box">
+          <div class="chat-log" id="chat-log"></div>
+          <div class="quick-chips">
+            <button class="chip" data-quick="Apakah ponsel saya bisa disadap? Bagaimana cara memeriksanya?">Cek indikasi penyadapan</button>
+            <button class="chip" data-quick="Saya menerima SMS mengaku bank memintaku konfirmasi kode OTP. Apa yang harus kulakukan?">Analisis SMS OTP</button>
+            <button class="chip" data-quick="Bagaimana cara mengamankan rekening bank dari penipuan?">Amankan rekening</button>
+            <button class="chip" data-quick="Susun panduan respons insiden untuk pembajakan akun WhatsApp">Panduan respons insiden</button>
+            <button class="chip" data-quick="Bagaimana cara menulis laporan keamanan setelah insiden phishing?">Susun laporan keamanan</button>
+          </div>
+          <div class="chat-input-bar">
+            <textarea id="ai-input" placeholder="Tanyakan apa pun tentang keamanan digital... (Enter kirim, Shift+Enter baris baru)" aria-label="Pesan untuk SENTINEL AI"></textarea>
+            <button class="btn btn-primary" id="btn-ai-send" aria-label="Kirim"><span data-icon="send"></span> Kirim</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · SENTINEL AI — FAKTA / INDIKASI / ASUMSI</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ai.js"></script>
+</body>
+</html>

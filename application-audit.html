@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Audit Aplikasi — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="application-audit">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="app"></span> Application Security Audit</h1>
+          <div class="ph-sub">Audit izin berlebihan, indikasi aplikasi palsu, dan aplikasi berisiko berdasarkan informasi yang Anda masukkan secara manual. Browser TIDAK dapat membaca daftar seluruh aplikasi terinstal — untuk itu gunakan panduan pemeriksaan perangkat di bawah.</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tab-audit">Audit Aplikasi</button>
+        <button class="tab" data-tab="tab-history">Riwayat Audit</button>
+      </div>
+
+      <section id="tab-audit" class="tab-panel active">
+        <div class="card mb-2">
+          <div class="card-head"><h3>Informasi Aplikasi</h3><span class="card-sub">Diisi manual dari setelan perangkat Anda</span></div>
+          <div class="form-grid">
+            <div class="field"><label class="req" for="app-name">Nama aplikasi</label><input id="app-name" class="input" maxlength="80" placeholder="cth: Klaim Hadiah 2024"></div>
+            <div class="field"><label for="app-dev">Nama pengembang (di toko aplikasi)</label><input id="app-dev" class="input" maxlength="80" placeholder="cth: PT Contoh Digital"></div>
+            <div class="field"><label class="req" for="app-platform">Platform</label>
+              <select id="app-platform" class="input"><option value="android">Android</option><option value="ios">iPhone (iOS)</option></select></div>
+            <div class="field"><label class="req" for="app-source">Sumber instalasi</label>
+              <select id="app-source" class="input">
+                <option value="play-store">Play Store</option>
+                <option value="app-store">App Store</option>
+                <option value="official-site">Situs resmi pengembang</option>
+                <option value="apk-share">APK dari chat / web / berbagi file</option>
+                <option value="unknown">Tidak diketahui / luar toko resmi</option>
+              </select></div>
+            <div class="field full"><label>Izin aplikasi yang Anda ketahui (centang semua yang ada)</label>
+              <div class="check-grid" id="perm-grid"></div>
+              <div class="hint">Cek di: Android → Setelan → Aplikasi → [Aplikasi] → Izin. iOS → Setelan → Privasi &amp; Keamanan.</div>
+            </div>
+            <div class="field full"><label for="app-notes">Catatan tambahan</label><textarea id="app-notes" class="input" rows="2" maxlength="500" placeholder="cth: meminta update verifikasi KTP, ikon mirip bank, dll."></textarea></div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btn-aa-analyze"><span data-icon="radar"></span> Analisis Sekarang</button>
+            <button class="btn" id="btn-aa-save"><span data-icon="save"></span> Simpan Audit</button>
+          </div>
+        </div>
+        <div id="aa-result"></div>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <div class="card">
+          <div class="card-head"><h3>Riwayat Audit Aplikasi</h3></div>
+          <div class="table-wrap"><table class="table" id="aa-history">
+            <thead><tr><th>Waktu</th><th>Aplikasi</th><th>Platform</th><th>Sumber</th><th>Hasil</th></tr></thead>
+            <tbody><tr><td colspan="5"><div class="loading-block"><div class="spin"></div>Memuat...</div></td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Audit berbasis input manual &amp; panduan pemeriksaan perangkat</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/security.js"></script>
+</body>
+</html>

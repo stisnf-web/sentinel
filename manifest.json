@@ -1,0 +1,23 @@
+{
+  "name": "SENTINEL SECURITY INTELLIGENCE",
+  "short_name": "SENTINEL",
+  "description": "Platform keamanan digital pribadi: analisis intelijen keamanan, deteksi ancaman, perlindungan privasi, dan edukasi anti-penyadapan.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "lang": "id",
+  "categories": ["security", "utilities", "productivity"],
+  "icons": [
+    { "src": "assets/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Command Center", "url": "dashboard.html" },
+    { "name": "Analisis Pesan", "url": "message-analyzer.html" },
+    { "name": "SENTINEL AI", "url": "ai-assistant.html" }
+  ]
+}

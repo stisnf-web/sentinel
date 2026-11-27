@@ -1,0 +1,123 @@
+/* ============================================================
+   SENTINEL — settings.css
+   Gaya khusus halaman Pengaturan (identitas, koneksi, tampilan,
+   hak akses, data). Memakai token desain dari style.css.
+   ============================================================ */
+
+/* ---------- Logo uploader ---------- */
+.logo-drop {
+  border: 2px dashed var(--border-2); border-radius: 14px;
+  padding: 22px 16px; text-align: center; cursor: pointer;
+  transition: .2s; background: var(--bg-2); position: relative;
+}
+.logo-drop:hover, .logo-drop.drag { border-color: var(--cyan); background: var(--cyan-bg); }
+.logo-drop svg { width: 30px; height: 30px; color: var(--muted); margin-bottom: 8px; }
+.logo-drop.drag svg { color: var(--cyan); }
+.logo-drop .ld-hint { font-size: .76rem; color: var(--muted); margin-top: 6px; }
+.logo-preview-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.logo-preview {
+  width: 64px; height: 64px; border-radius: 14px; object-fit: contain;
+  background: var(--panel-3); border: 1px solid var(--border); padding: 6px; flex-shrink: 0;
+}
+.logo-preview.default { display: flex; align-items: center; justify-content: center; color: var(--cyan); }
+.logo-preview.default svg { width: 30px; height: 30px; }
+
+/* ---------- Pratinjau identitas ---------- */
+.brand-preview {
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  background: var(--bg); display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; margin-top: 4px;
+}
+.brand-preview img { width: 40px; height: 40px; flex-shrink: 0; object-fit: contain; }
+.brand-preview .bp-name { font-weight: 800; letter-spacing: .05em; font-size: .98rem; }
+.brand-preview .bp-sub { font-size: .7rem; color: var(--muted); letter-spacing: .18em; text-transform: uppercase; }
+
+/* ---------- Mode Gelap/Terang (segmented) ---------- */
+.mode-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  cursor: pointer; background: var(--panel-2); transition: .15s; text-align: center;
+}
+.mode-card:hover { border-color: var(--border-2); }
+.mode-card.active { border-color: var(--cyan); background: var(--cyan-bg); }
+.mode-card svg { width: 22px; height: 22px; margin-bottom: 6px; color: var(--text-2); }
+.mode-card.active svg { color: var(--cyan); }
+.mode-card .mc-t { font-weight: 700; font-size: .88rem; }
+.mode-card .mc-d { font-size: .72rem; color: var(--muted); }
+
+/* ---------- Kartu preset warna ---------- */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.theme-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  cursor: pointer; background: var(--panel-2); transition: .15s; position: relative;
+}
+.theme-card:hover { border-color: var(--border-2); transform: translateY(-1px); }
+.theme-card.active { border-color: var(--cyan); box-shadow: 0 0 0 2px var(--accent-focus, rgba(34, 211, 238, .15)); }
+.theme-card .swatches { display: flex; gap: 6px; margin-bottom: 10px; }
+.theme-card .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .18); }
+.theme-card .tc-name { font-weight: 700; font-size: .82rem; }
+.theme-card .tc-sub { font-size: .7rem; color: var(--muted); }
+.theme-card .tc-check {
+  position: absolute; top: 8px; right: 8px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--cyan); color: var(--on-accent, #03252c);
+  display: none; align-items: center; justify-content: center;
+}
+.theme-card .tc-check svg { width: 12px; height: 12px; }
+.theme-card.active .tc-check { display: flex; }
+
+/* ---------- Pemilih warna kustom ---------- */
+.custom-accent-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+input[type="color"].color-input {
+  width: 46px; height: 38px; padding: 3px; border-radius: 10px;
+  background: var(--bg-2); border: 1px solid var(--border); cursor: pointer;
+}
+input[type="color"].color-input::-webkit-color-swatch { border: none; border-radius: 7px; }
+input[type="color"].color-input::-webkit-color-swatch-wrapper { padding: 2px; }
+.mono-value { font-family: var(--mono); font-size: .82rem; color: var(--text-2); }
+
+/* ---------- Strip pratinjau aksen ---------- */
+.preview-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+/* ---------- Status koneksi ---------- */
+.conn-status { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border-radius: 12px; border: 1px solid; font-size: .86rem; margin-bottom: 4px; }
+.conn-status svg { width: 19px; height: 19px; flex-shrink: 0; margin-top: 1px; }
+.conn-ok { background: var(--green-bg); border-color: rgba(34, 197, 94, .35); } .conn-ok svg { color: var(--green); }
+.conn-warn { background: var(--yellow-bg); border-color: rgba(234, 179, 8, .35); } .conn-warn svg { color: var(--yellow); }
+.conn-err { background: var(--red-bg); border-color: rgba(239, 68, 68, .35); } .conn-err svg { color: var(--red); }
+.conn-idle { background: var(--panel-2); border-color: var(--border); } .conn-idle svg { color: var(--muted); }
+.conn-steps { margin: 6px 0 0; padding-left: 18px; font-size: .8rem; color: var(--text-2); }
+.conn-steps li { margin-bottom: 3px; }
+
+.key-wrap { position: relative; }
+.key-wrap .input { padding-right: 42px; font-family: var(--mono); font-size: .8rem; }
+.key-wrap .icon-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: none; background: transparent; }
+
+/* ---------- Kartu peran ---------- */
+.role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.role-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--panel-2); }
+.role-card .rc-badge { margin-bottom: 8px; }
+.role-card .rc-desc { font-size: .8rem; color: var(--text-2); }
+.role-card.me { border-color: var(--cyan); background: var(--cyan-bg); }
+
+/* ---------- Matriks hak akses ---------- */
+.perm-table th.role-col { text-align: center; }
+.perm-table td.perm-cell { text-align: center; }
+.perm-table td.perm-cell svg { width: 16px; height: 16px; }
+.perm-yes { color: var(--green); }
+.perm-no { color: var(--muted); opacity: .55; }
+.perm-group td { background: var(--panel-2); font-weight: 700; font-size: .78rem; color: var(--text-2); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- Baris pengguna ---------- */
+.user-row-sel { max-width: 190px; padding: 6px 8px; font-size: .82rem; }
+
+/* ---------- Info penyimpanan ---------- */
+.storage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.storage-tile { border: 1px solid var(--border); border-radius: 12px; padding: 13px; background: var(--panel-2); }
+.storage-tile .st-title { font-weight: 700; font-size: .86rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.storage-tile .st-title svg { width: 16px; height: 16px; color: var(--cyan); }
+.storage-tile .st-desc { font-size: .78rem; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .storage-grid { grid-template-columns: 1fr; }
+  .logo-preview-row { flex-wrap: wrap; }
+}

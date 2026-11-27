@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Pusat Pengetahuan — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="knowledge-center">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="book"></span> Security Knowledge Center</h1>
+          <div class="ph-sub">Panduan edukasi keamanan digital: mengenali penyadapan, mengamankan WhatsApp/Telegram/email, mengenali spyware, menghindari phishing, mengamankan rekening, perangkat Android/iPhone, dan menghadapi kebocoran data.</div>
+        </div>
+      </div>
+
+      <div class="card mb-2">
+        <div class="row">
+          <div class="global-search" style="max-width:320px">
+            <span data-icon="search" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)"></span>
+            <input type="search" id="kq-search" placeholder="Cari materi... (cth: whatsapp, otp)" aria-label="Cari artikel">
+          </div>
+          <select id="kq-cat" class="input" style="width:auto" aria-label="Kategori"></select>
+          <div class="spacer"></div>
+          <div style="min-width:180px" id="kq-progress"></div>
+        </div>
+      </div>
+
+      <div id="kq-list"></div>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Materi edukatif, bukan nasihat hukum</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/knowledge.js"></script>
+</body>
+</html>

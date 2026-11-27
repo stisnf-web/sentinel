@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Pengaturan — SENTINEL SECURITY INTELLIGENCE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/settings.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="settings">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="settings"></span> Pengaturan</h1>
+          <div class="ph-sub">Identitas aplikasi &amp; logo, koneksi Supabase, tampilan warna, hak akses, preferensi data, dan backup — tanpa perlu mengedit kode.</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btn-display-reset"><span data-icon="refresh"></span> Reset Tampilan</button>
+        </div>
+      </div>
+
+      <div class="banner bn-info"><span data-icon="info"></span><div>
+        <b>Penyimpanan pengaturan:</b> tampilan &amp; identitas perangkat disimpan di browser ini (localStorage).
+        Pada mode Supabase, ADMIN/SUPER ADMIN dapat menyinkronkan identitas aplikasi ke semua pengguna.
+        Hak akses pengguna selalu dipaksa ulang oleh Row Level Security di server.</div></div>
+
+      <div class="tabs" role="tablist" aria-label="Tab pengaturan">
+        <button class="tab active" data-tab="panel-identitas" role="tab">Identitas &amp; Logo</button>
+        <button class="tab" data-tab="panel-supabase" role="tab">Koneksi Supabase</button>
+        <button class="tab" data-tab="panel-tampilan" role="tab">Tampilan &amp; Warna</button>
+        <button class="tab" data-tab="panel-akses" role="tab">Hak Akses &amp; Peran</button>
+        <button class="tab" data-tab="panel-data" role="tab">Data &amp; Notifikasi</button>
+      </div>
+
+      <!-- ============ TAB 1: IDENTITAS & LOGO ============ -->
+      <section class="tab-panel active" id="panel-identitas" role="tabpanel">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h3><span data-icon="camera"></span> Logo Aplikasi</h3>
+              <span class="card-sub">PNG/JPG/WebP/SVG · otomatis di-resize 256px</span></div>
+            <div class="logo-drop" id="logo-drop" role="button" tabindex="0" aria-label="Unggah logo">
+              <span data-icon="upload"></span>
+              <div style="font-weight:600">Klik atau jatuhkan file logo di sini</div>
+              <div class="ld-hint">Direkomendasikan: logo persegi (1:1), latar transparan, maks 3 MB.</div>
+              <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden">
+            </div>
+            <div class="logo-preview-row">
+              <div class="logo-preview default" id="logo-preview" aria-label="Pratinjau logo"></div>
+              <div class="small text-muted">Logo dipakai di sidebar, halaman masuk/daftar, favicon tab browser,
+                dan (bila disinkronkan) di perangkat semua pengguna.</div>
+            </div>
+            <button class="btn btn-sm mt-2" id="btn-logo-remove"><span data-icon="trash"></span> Gunakan Logo Bawaan</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3><span data-icon="edit"></span> Identitas Aplikasi</h3></div>
+            <div class="field"><label for="brand-app-name">Nama aplikasi lengkap</label>
+              <input class="input" id="brand-app-name" maxlength="60" placeholder="SENTINEL SECURITY INTELLIGENCE">
+              <div class="hint">Tampil di footer, halaman publik, dan metadata dokumen.</div></div>
+            <div class="field"><label for="brand-short">Nama singkat</label>
+              <input class="input" id="brand-short" maxlength="20" placeholder="SENTINEL">
+              <div class="hint">Tampil di sidebar dan judul tab (maks 20 karakter).</div></div>
+            <div class="field"><label for="brand-org">Nama organisasi / unit</label>
+              <input class="input" id="brand-org" maxlength="60" placeholder="mis. Tim Keamanan Informasi">
+              <div class="hint">Opsional — menggantikan teks kecil di bawah nama singkat.</div></div>
+            <div class="field"><label for="brand-tagline">Tagline</label>
+              <input class="input" id="brand-tagline" maxlength="120" placeholder="mis. Perlindungan Digital Pribadi Anda"></div>
+            <button class="btn btn-primary btn-block mt-1" id="btn-brand-save"><span data-icon="save"></span> Simpan Identitas</button>
+            <div class="divider"></div>
+            <div id="brand-sync-area"></div>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="card-head"><h3><span data-icon="eye"></span> Pratinjau Identitas</h3><span class="card-sub">Update langsung saat Anda mengetik</span></div>
+          <div class="brand-preview">
+            <img id="bp-logo" src="assets/images/logo.svg" alt="Pratinjau logo">
+            <div style="min-width:0">
+              <div class="bp-name" id="bp-name">SENTINEL</div>
+              <div class="bp-sub" id="bp-sub">SECURITY INTELLIGENCE</div>
+              <div class="small text-muted" id="bp-tagline">Pratinjau tampilan identitas aplikasi Anda.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: KONEKSI SUPABASE ============ -->
+      <section class="tab-panel" id="panel-supabase" role="tabpanel">
+        <div class="card mb-2">
+          <div class="card-head"><h3><span data-icon="database"></span> Status Saat Ini</h3>
+            <span class="badge b-cyan" id="conn-current-mode">DEMO</span></div>
+          <div id="conn-current"></div>
+        </div>
+
+        <div class="grid grid-2 mb-2">
+          <div class="card">
+            <div class="card-head"><h3><span data-icon="key"></span> Konfigurasi Koneksi</h3></div>
+            <div class="field"><label for="conn-url" class="req">Project URL</label>
+              <input class="input" id="conn-url" placeholder="https://xxxxx.supabase.co" autocomplete="off" spellcheck="false">
+              <div class="hint">Dashboard Supabase &gt; Project Settings &gt; API &gt; Project URL.</div></div>
+            <div class="field"><label for="conn-key" class="req">Anon Public Key</label>
+              <div class="key-wrap">
+                <input class="input" id="conn-key" type="password" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off" spellcheck="false">
+                <button class="icon-btn" id="btn-key-eye" title="Tampilkan/sembunyikan" aria-label="Tampilkan key"></button>
+              </div>
+              <div class="hint">Ambil dari Settings &gt; API &gt; Project API keys &gt; <b>anon public</b>.
+                Key ini aman untuk frontend karena data tetap dilindungi RLS.</div></div>
+            <div class="btn-group">
+              <button class="btn" id="btn-conn-test"><span data-icon="zap"></span> Uji Koneksi</button>
+              <button class="btn btn-primary" id="btn-conn-save"><span data-icon="save"></span> Simpan &amp; Aktifkan</button>
+              <button class="btn btn-red hidden" id="btn-conn-disconnect"><span data-icon="x"></span> Putuskan Koneksi</button>
+            </div>
+            <div class="mt-2" id="conn-test-result"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3><span data-icon="book"></span> Panduan Aktivasi</h3></div>
+            <ol class="steps">
+              <li>Buat project di <b>supabase.com</b> (free tier cukup).</li>
+              <li>Buka <b>SQL Editor</b> Supabase, tempel &amp; jalankan <code>supabase/schema.sql</code>
+                (membuat 12 tabel + RLS + <code>app_settings</code>).</li>
+              <li>Salin <b>Project URL</b> dan <b>anon public key</b> ke form di samping.</li>
+              <li>Klik <b>Uji Koneksi</b> — pastikan hasilnya hijau/kuning, lalu <b>Simpan &amp; Aktifkan</b>.</li>
+              <li>Masuk/daftar kembali — akun pertama otomatis menjadi SUPER ADMIN.</li>
+            </ol>
+            <div class="btn-group mt-2">
+              <button class="btn" id="btn-schema-copy"><span data-icon="copy"></span> Salin SQL Skema</button>
+            </div>
+            <div class="banner bn-warn mt-2" style="margin-bottom:0"><span data-icon="warn"></span><div>
+              <b>Larangan keamanan:</b> jangan pernah mengisi <code>service_role</code> key di sini — key tersebut
+              hanya untuk Edge Functions (server). Jika proyek Anda memakai domain kustom selain
+              <code>*.supabase.co</code>, tambahkan domainnya ke CSP <code>connect-src</code> di setiap file HTML.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 3: TAMPILAN & WARNA ============ -->
+      <section class="tab-panel" id="panel-tampilan" role="tabpanel">
+        <div class="grid grid-2 mb-2">
+          <div class="card">
+            <div class="card-head"><h3><span data-icon="moon"></span> Mode Tampilan</h3></div>
+            <div class="mode-seg">
+              <div class="mode-card" id="mode-dark" role="button" tabindex="0">
+                <span data-icon="moon"></span><div class="mc-t">Gelap</div><div class="mc-d">Command Center — direkomendasikan</div>
+              </div>
+              <div class="mode-card" id="mode-light" role="button" tabindex="0">
+                <span data-icon="sun"></span><div class="mc-t">Terang</div><div class="mc-d">Untuk lingkungan terang</div>
+              </div>
+            </div>
+            <div class="banner bn-info mt-2" style="margin-bottom:0"><span data-icon="info"></span><div>
+              Tombol matahari/bulan di topbar juga dapat membalik mode kapan saja.</div></div>
+          </div>
+
+          <div class="card" id="accent-custom-card">
+            <div class="card-head"><h3><span data-icon="zap"></span> Warna Aksen Kustom</h3></div>
+            <div class="custom-accent-row">
+              <input type="color" id="accent-custom-color" class="color-input" value="#22d3ee" aria-label="Pilih warna aksen kustom">
+              <div>
+                <div style="font-weight:600">Pilih warna apa pun</div>
+                <div class="mono-value" id="accent-custom-hex">—</div>
+              </div>
+              <button class="btn btn-sm" id="btn-accent-reset" style="margin-left:auto"><span data-icon="refresh"></span> Kembali ke Bawaan</button>
+            </div>
+            <div class="hint" style="font-size:.78rem;color:var(--muted);margin-top:10px">
+              Warna kustom langsung dipakai di seluruh antarmuka. Nilai kontras teks tombol dihitung otomatis.</div>
+          </div>
+        </div>
+
+        <div class="card mb-2">
+          <div class="card-head"><h3><span data-icon="camera"></span> Tema Warna Bawaan</h3>
+            <span class="card-sub">Status risiko (SAFE/WARNING/CRITICAL) tidak berubah — hanya aksen UI</span></div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span data-icon="eye"></span> Pratinjau Komponen</h3></div>
+          <div class="preview-strip">
+            <button class="btn btn-primary" id="pv-btn">Tombol Utama</button>
+            <button class="btn">Tombol Biasa</button>
+            <span class="badge b-green">SAFE</span>
+            <span class="badge b-cyan">LOW RISK</span>
+            <span class="badge b-yellow">MEDIUM RISK</span>
+            <span class="badge b-orange">HIGH RISK</span>
+            <span class="badge b-red">CRITICAL</span>
+            <div class="meter" style="flex:1;min-width:160px"><span class="m-cyan" id="pv-meter" style="width:72%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 4: HAK AKSES & PERAN ============ -->
+      <section class="tab-panel" id="panel-akses" role="tabpanel">
+        <div class="card mb-2">
+          <div class="card-head"><h3><span data-icon="users"></span> Empat Peran Sistem</h3>
+            <span class="card-sub">Peran disimpan di tabel <code>profiles.role</code></span></div>
+          <div class="role-grid" id="role-cards"></div>
+        </div>
+
+        <div class="card mb-2">
+          <div class="card-head"><h3><span data-icon="lock"></span> Matriks Hak Akses</h3>
+            <span class="card-sub">Ditegakkan oleh kebijakan RLS di supabase/schema.sql</span></div>
+          <div class="table-wrap"><table class="table perm-table">
+            <thead><tr><th>Fitur / Data</th>
+              <th class="role-col">SUPER<br>ADMIN</th><th class="role-col">ADMIN</th>
+              <th class="role-col">SECURITY<br>ANALYST</th><th class="role-col">USER</th></tr></thead>
+            <tbody id="perm-matrix-body"></tbody>
+          </table></div>
+        </div>
+
+        <div class="card" id="users-wrap">
+          <div class="card-head"><h3><span data-icon="users"></span> Kelola Pengguna</h3>
+            <span class="card-sub" id="users-note">Role hanya dapat diubah oleh SUPER ADMIN</span></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Pengguna</th><th>Role</th><th>Terdaftar</th><th>Login Terakhir</th></tr></thead>
+            <tbody id="users-body"><tr><td colspan="4"><div class="loading-block"><div class="spin"></div>Memuat pengguna...</div></td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 5: DATA & NOTIFIKASI ============ -->
+      <section class="tab-panel" id="panel-data" role="tabpanel">
+        <div class="grid grid-2 mb-2">
+          <div class="card">
+            <div class="card-head"><h3><span data-icon="bell"></span> Preferensi Notifikasi</h3>
+              <span class="card-sub">Milik akun Anda (tabel security_settings)</span></div>
+            <label class="check-row"><input type="checkbox" id="pref-notif"><span><b>Notifikasi keamanan aktif</b><br>
+              <span class="tiny text-muted">Alert dibuat otomatis dari hasil modul analisis</span></span></label>
+            <label class="check-row"><input type="checkbox" id="pref-ai"><span><b>Analisis mendalam AI</b><br>
+              <span class="tiny text-muted">Menampilkan tombol "Analisis Mendalam (AI)" di modul</span></span></label>
+            <div class="field mt-2"><label for="pref-threshold">Ambang peringatan otomatis</label>
+              <select id="pref-threshold" class="input" style="width:auto">
+                <option value="low">LOW RISK ke atas</option>
+                <option value="medium">MEDIUM RISK ke atas</option>
+                <option value="high">HIGH RISK ke atas</option>
+              </select></div>
+            <button class="btn btn-primary mt-1" id="btn-pref-save"><span data-icon="save"></span> Simpan Preferensi</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3><span data-icon="download"></span> Backup &amp; Pemulihan</h3></div>
+            <p class="small text-muted">Ekspor seluruh data analisis Anda ke file JSON, atau pulihkan dari backup
+              sebelumnya. Impor hanya menambah baris yang belum ada — data lama tidak ditimpa.</p>
+            <div class="btn-group">
+              <button class="btn" id="btn-backup-export"><span data-icon="download"></span> Ekspor Backup</button>
+              <button class="btn" id="btn-backup-import"><span data-icon="upload"></span> Impor Backup</button>
+              <input type="file" id="backup-import-input" accept="application/json,.json" class="hidden">
+            </div>
+            <div class="divider"></div>
+            <div class="storage-grid">
+              <div class="storage-tile">
+                <div class="st-title"><span data-icon="database"></span> Penyimpanan aktif</div>
+                <div class="st-desc" id="storage-mode">—</div>
+              </div>
+              <div class="storage-tile">
+                <div class="st-title"><span data-icon="info"></span> Tentang aplikasi</div>
+                <div class="st-desc">
+                  Versi <b class="mono" id="about-version">—</b> · <span id="about-mode">—</span><br>
+                  Tema <span id="about-theme">—</span> · Aksen <span id="about-accent">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><span data-icon="warn"></span> Zona Berbahaya</h3></div>
+          <p class="small text-muted">Aksi di bawah ini tidak dapat dibatalkan. Pastikan Anda sudah mengekspor backup.</p>
+          <div class="btn-group">
+            <button class="btn btn-red hidden" id="btn-demo-reset"><span data-icon="trash"></span> Reset Data Demo</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> <span class="mono">v1.1</span> · Pengaturan aplikasi, identitas, koneksi, tampilan &amp; hak akses</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/settings.js"></script>
+</body>
+</html>

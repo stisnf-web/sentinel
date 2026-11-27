@@ -1,0 +1,60 @@
+/* ============================================================
+   SENTINEL — responsive.css (Mobile / Tablet / Desktop)
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-23, .grid-32 { grid-template-columns: 1fr; }
+}
+
+/* Tablet & Mobile: sidebar jadi drawer */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-105%); box-shadow: none; }
+  .sidebar.open { transform: translateX(0); box-shadow: 20px 0 60px rgba(0, 0, 0, .5); }
+  .sidebar.open + .sidebar-overlay, .sidebar-overlay.show { display: block; }
+  .main-area { margin-left: 0; }
+  .topbar .menu-btn { display: inline-flex; }
+  .page-content { padding: 16px 14px 40px; }
+  .global-search { max-width: none; }
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .check-grid { grid-template-columns: 1fr; }
+  .page-head h1 { font-size: 1.3rem; }
+  .kpi-val { font-size: 1.3rem; }
+  .modal-backdrop { padding: 16px 10px; }
+  .chat-box { height: calc(100vh - 190px); }
+  .msg { max-width: 96%; }
+  .auth-card { padding: 26px 20px 22px; }
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .kv dt { margin-top: 8px; }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding: 0 12px; gap: 8px; }
+  .demo-chip { display: none; }
+  .btn { padding: 9px 13px; }
+  .card { padding: 15px; }
+  .gauge { width: 160px; height: 160px; }
+  .gauge .g-num { font-size: 2rem; }
+  h1 { font-size: 1.25rem; }
+}
+
+/* Safe area untuk iOS */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .page-content { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .sidebar { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Layar sangat lebar */
+@media (min-width: 1600px) {
+  .page-content { max-width: 1500px; margin: 0 auto; width: 100%; }
+}
+
+/* Kurangi animasi bila user meminta */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

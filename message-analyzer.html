@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Analisis Pesan — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="message-analyzer">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="message"></span> Message Intelligence Analyzer</h1>
+          <div class="ph-sub">Analisis indikasi phishing, social engineering, manipulasi psikologis, permintaan OTP/PIN, penipuan investasi, penyamaran identitas, ancaman, dan hadiah palsu — pada SMS, WhatsApp, Telegram, email, dan pesan media sosial.</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tab-new">Analisis Pesan</button>
+        <button class="tab" data-tab="tab-history">Riwayat Analisis</button>
+      </div>
+
+      <section id="tab-new" class="tab-panel active">
+        <div class="banner bn-info"><span data-icon="info"></span><div>
+          <b>Cara kerja:</b> mesin heuristik lokal memeriksa pola penipuan yang dikenal tanpa mengirim isi pesan Anda ke mana pun.
+          Analisis mendalam (opsional) memakai AI backend dengan format <b>FAKTA / INDIKASI / ASUMSI</b> — hasil analisis bukan vonis hukum, selalu verifikasi manual.
+        </div></div>
+
+        <div class="card mb-2">
+          <div class="card-head">
+            <h3>Masukkan pesan</h3>
+            <div class="row">
+              <select id="source-type" class="input" style="width:auto" aria-label="Jenis pesan">
+                <option value="sms">SMS</option>
+                <option value="whatsapp" selected>WhatsApp</option>
+                <option value="telegram">Telegram</option>
+                <option value="email">Email</option>
+                <option value="social">Media Sosial</option>
+                <option value="investment">Pesan Investasi</option>
+                <option value="job">Pesan Tawaran Kerja</option>
+                <option value="money">Permintaan Transfer</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <textarea id="msg-input" class="input" rows="8" maxlength="20000" placeholder="Tempel pesan yang mencurigakan di sini (SMS, chat, email, dsb.)..." aria-label="Isi pesan"></textarea>
+            <div class="hint row between"><span id="char-count">0 / 20000 karakter</span><span>Pesan tidak dikirim ke server saat analisis lokal.</span></div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btn-analyze"><span data-icon="radar"></span> Analisis Pesan</button>
+            <button class="btn" id="btn-deep"><span data-icon="bot"></span> Analisis Mendalam (AI)</button>
+            <button class="btn" id="btn-paste"><span data-icon="copy"></span> Tempel dari Clipboard</button>
+            <button class="btn btn-ghost" id="btn-clear"><span data-icon="trash"></span> Bersihkan</button>
+          </div>
+        </div>
+
+        <div id="result-zone"></div>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <div class="card">
+          <div class="card-head"><h3>Riwayat Analisis Pesan</h3><span class="card-sub">20 entri terakhir dari database Anda</span></div>
+          <div class="table-wrap"><table class="table" id="history-table">
+            <thead><tr><th>Waktu</th><th>Sumber</th><th>Cuplikan Pesan</th><th>Hasil</th></tr></thead>
+            <tbody><tr><td colspan="4"><div class="loading-block"><div class="spin"></div>Memuat...</div></td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Analisis heuristik bersifat indikatif, bukan bukti akhir</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/analyzer.js"></script>
+</body>
+</html>

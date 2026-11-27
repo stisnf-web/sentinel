@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Security Command Center — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="dashboard">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1 id="dash-title">Security Command Center</h1>
+          <div class="ph-sub">Pusat pemantauan kondisi keamanan digital Anda — diperbarui langsung dari database.</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btn-refresh"><span data-icon="refresh"></span> Muat Ulang</button>
+          <a class="btn btn-primary" href="ai-assistant.html"><span data-icon="bot"></span> Tanya SENTINEL AI</a>
+        </div>
+      </div>
+
+      <div class="banner bn-info"><span data-icon="info"></span><div><b>Cara membaca indikator:</b>
+        <span class="status-dot d-green"></span>GREEN Secure ·
+        <span class="status-dot d-yellow"></span>YELLOW Warning ·
+        <span class="status-dot d-orange"></span>ORANGE Suspicious ·
+        <span class="status-dot d-red"></span>RED Critical Threat</div></div>
+
+      <!-- Hero: gauge + KPI -->
+      <section class="cmd-hero" aria-label="Ringkasan keamanan">
+        <div class="cmd-status" id="cmd-status">
+          <div class="cs-label">Security Health Score</div>
+          <div class="gauge">
+            <svg width="190" height="190" viewBox="0 0 190 190">
+              <circle cx="95" cy="95" r="80" fill="none" stroke="var(--panel-3)" stroke-width="14"/>
+              <circle id="gauge-arc" cx="95" cy="95" r="80" fill="none" stroke="var(--cyan)" stroke-width="14"
+                      stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+            </svg>
+            <div class="g-val"><div class="g-num" id="gauge-num">--</div><div class="g-cap">dari 100</div></div>
+          </div>
+          <div class="cs-state" id="cmd-state">Memuat...</div>
+          <div class="cs-desc" id="cmd-state-desc">Menghitung skor keamanan Anda</div>
+        </div>
+        <div class="cmd-right">
+          <div class="kpi" style="--kpi-color:var(--red)">
+            <div class="kpi-icon" data-icon="warn"></div>
+            <div><div class="kpi-val" id="kpi-threats">--</div><div class="kpi-label">Ancaman terdeteksi</div></div>
+          </div>
+          <div class="kpi" style="--kpi-color:var(--orange)">
+            <div class="kpi-icon" data-icon="message"></div>
+            <div><div class="kpi-val" id="kpi-messages">--</div><div class="kpi-label">Pesan mencurigakan</div></div>
+          </div>
+          <div class="kpi" style="--kpi-color:var(--yellow)">
+            <div class="kpi-icon" data-icon="link"></div>
+            <div><div class="kpi-val" id="kpi-links">--</div><div class="kpi-label">Tautan berbahaya</div></div>
+          </div>
+          <div class="kpi" style="--kpi-color:var(--cyan)">
+            <div class="kpi-icon" data-icon="file"></div>
+            <div><div class="kpi-val" id="kpi-files">--</div><div class="kpi-label">File dianalisis</div></div>
+          </div>
+          <div class="kpi" style="--kpi-color:var(--green)">
+            <div class="kpi-icon" data-icon="key"></div>
+            <div><div class="kpi-val" id="kpi-accounts">--</div><div class="kpi-label">Status keamanan akun</div></div>
+          </div>
+          <div class="kpi" style="--kpi-color:var(--violet)">
+            <div class="kpi-icon" data-icon="shield"></div>
+            <div><div class="kpi-val" id="kpi-protection">--</div><div class="kpi-label">Status perlindungan</div></div>
+          </div>
+          <div class="kpi" style="--kpi-color:var(--orange)">
+            <div class="kpi-icon" data-icon="clipboard"></div>
+            <div><div class="kpi-val" id="kpi-incidents">--</div><div class="kpi-label">Insiden aktif</div></div>
+          </div>
+          <div class="kpi" style="--kpi-color:var(--green)">
+            <div class="kpi-icon" data-icon="bell"></div>
+            <div><div class="kpi-val" id="kpi-scans">--</div><div class="kpi-label">Total pemeriksaan</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grafik + Status akun -->
+      <section class="grid grid-32 mb-2" aria-label="Grafik dan status">
+        <div class="card">
+          <div class="card-head"><h3>Grafik Keamanan — 7 Hari Terakhir</h3>
+            <div class="legends">
+              <span class="legend-item"><span class="li-dot" style="background:var(--cyan)"></span>Pemeriksaan</span>
+              <span class="legend-item"><span class="li-dot" style="background:var(--red)"></span>Peringatan</span>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chart-trend" aria-label="Grafik tren pemeriksaan dan peringatan" role="img"></canvas></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="card-head"><h3>Sebaran Hasil Analisis</h3></div>
+            <div class="chart-box" style="min-height:200px"><canvas id="chart-cat" aria-label="Grafik sebaran hasil" role="img"></canvas></div>
+          </div>
+          <div class="card" id="card-account-status">
+            <div class="card-head"><h3>Status Keamanan Akun</h3><span id="acc-status-badge"></span></div>
+            <div id="account-status-body" class="small text-muted">Memuat...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Peringatan terbaru + aksi cepat -->
+      <section class="grid grid-32 mb-2" aria-label="Peringatan dan aksi cepat">
+        <div class="card">
+          <div class="card-head"><h3>Riwayat Peringatan Keamanan</h3><a class="btn btn-ghost btn-sm" href="alert-center.html">Lihat semua →</a></div>
+          <div id="recent-alerts" class="list-scroll"><div class="loading-block"><div class="spin"></div>Memuat peringatan...</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Aksi Cepat</h3></div>
+          <div class="qa-grid">
+            <a class="qa-tile" href="message-analyzer.html"><span data-icon="message"></span><span class="qa-t">Analisis Pesan</span><span class="qa-d">Cek SMS/WhatsApp/Email</span></a>
+            <a class="qa-tile" href="link-scanner.html"><span data-icon="link"></span><span class="qa-t">Pindai Tautan</span><span class="qa-d">Cek URL mencurigakan</span></a>
+            <a class="qa-tile" href="file-analyzer.html"><span data-icon="file"></span><span class="qa-t">Analisis File</span><span class="qa-d">Hash & struktur file</span></a>
+            <a class="qa-tile" href="anti-surveillance.html"><span data-icon="eye"></span><span class="qa-t">Cek Perangkat</span><span class="qa-d">Indikasi penyadapan</span></a>
+            <a class="qa-tile" href="network-monitor.html"><span data-icon="wifi"></span><span class="qa-t">Monitor Jaringan</span><span class="qa-d">Koneksi & Wi-Fi</span></a>
+            <a class="qa-tile" href="incident-report.html"><span data-icon="clipboard"></span><span class="qa-t">Lapor Insiden</span><span class="qa-d">Catat kejadian</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aktivitas pemeriksaan terakhir -->
+      <section class="card" aria-label="Aktivitas terakhir">
+        <div class="card-head"><h3>Aktivitas Pemeriksaan Terakhir</h3>
+          <button class="btn btn-sm" id="btn-export-dash"><span data-icon="download"></span> Export Excel</button>
+        </div>
+        <div class="table-wrap"><table class="table" id="recent-scans">
+          <thead><tr><th>Waktu</th><th>Jenis Pemeriksaan</th><th>Target</th><th>Hasil</th><th>Skor Risiko</th></tr></thead>
+          <tbody><tr><td colspan="5"><div class="loading-block"><div class="spin"></div>Memuat aktivitas...</div></td></tr></tbody>
+        </table></div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Alat bantu perlindungan &amp; analisis keamanan yang sah · Bukan pengganti antivirus atau deteksi spyware tingkat sistem</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/knowledge.js"></script>
+</body>
+</html>

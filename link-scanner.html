@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Pemindai Tautan — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="link-scanner">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="link"></span> Link &amp; Website Security Scanner</h1>
+          <div class="ph-sub">Pemeriksaan domain mencurigakan, typosquatting (kesalahan ketik merek), kata kunci phishing, penyingkat URL, TLD berisiko, dan struktur pengalihan. Integrasi reputasi (Google Safe Browsing) aktif saat Edge Function dikonfigurasi.</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tab-new">Pindai Tautan</button>
+        <button class="tab" data-tab="tab-history">Riwayat Pemindaian</button>
+      </div>
+
+      <section id="tab-new" class="tab-panel active">
+        <div class="banner bn-warn"><span data-icon="warn"></span><div>
+          <b>HTTPS bukan bukti aman.</b> Situs penipuan juga bisa memasang HTTPS. Yang perlu dicek adalah <b>domain utama</b>, reputasi, dan konsistensinya dengan layanan resmi. Scanner ini menganalisis struktur URL — bila integrasi reputation API aktif, hasilnya digabung otomatis.
+        </div></div>
+
+        <div class="card mb-2">
+          <div class="field">
+            <label for="url-input" class="req">URL yang ingin diperiksa</label>
+            <input type="text" id="url-input" class="input mono" placeholder="contoh: https://klaim-hadiah-contoh.xyz/login" spellcheck="false">
+            <div class="hint">Scanner tidak mengunjungi situs tersebut — hanya menganalisis struktur tautannya, sehingga aman untuk URL yang sangat mencurigakan.</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btn-scan"><span data-icon="radar"></span> Pindai Sekarang</button>
+            <button class="btn" id="btn-deep"><span data-icon="bot"></span> Telaah AI</button>
+          </div>
+        </div>
+
+        <div id="result-zone"></div>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <div class="card">
+          <div class="card-head"><h3>Riwayat Pemindaian Tautan</h3><span class="card-sub">20 entri terakhir dari database Anda</span></div>
+          <div class="table-wrap"><table class="table" id="history-table">
+            <thead><tr><th>Waktu</th><th>URL</th><th>Domain</th><th>Hasil</th></tr></thead>
+            <tbody><tr><td colspan="4"><div class="loading-block"><div class="spin"></div>Memuat...</div></td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Analisis struktur tautan bersifat indikatif</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/analyzer.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Analisis File — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="file-analyzer">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="file"></span> File Security Analyzer</h1>
+          <div class="ph-sub">Analisis lokal: nama, ekstensi, ukuran, MIME, SHA-256, magic bytes, struktur (makro Office, JS/Launch di PDF, manifest APK), entropi, dan reputasi hash via VirusTotal (Edge Function).</div>
+        </div>
+      </div>
+
+      <div class="banner bn-danger"><span data-icon="lock"></span><div>
+        <b>Privasi &amp; keamanan proses:</b> file <b>tidak dieksekusi</b>, <b>tidak diunggah otomatis</b>. Semua analisis berjalan di browser Anda. Hanya hash SHA-256 yang bisa dikirim ke layanan reputasi (dan sampel hanya bila Anda beri persetujuan eksplisit). Ukuran maksimal: <b>10 MB</b>.
+      </div></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tab-new">Analisis File</button>
+        <button class="tab" data-tab="tab-history">Riwayat</button>
+      </div>
+
+      <section id="tab-new" class="tab-panel active">
+        <div class="dropzone mb-2" id="dropzone" role="button" tabindex="0" aria-label="Pilih atau jatuhkan file untuk dianalisis">
+          <span data-icon="upload"></span>
+          <div><b>Pilih file</b> atau seret &amp; letakkan di sini</div>
+          <div class="tiny text-muted mt-1">PDF · DOCX · XLSX · ZIP · APK · Gambar · Format lain — maks 10 MB</div>
+        </div>
+        <input type="file" id="file-input" class="hidden">
+        <div id="file-progress"></div>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <div class="card">
+          <div class="card-head"><h3>Riwayat Analisis File</h3><span class="card-sub">Hanya metadata + hash yang tersimpan</span></div>
+          <div class="table-wrap"><table class="table" id="fa-history">
+            <thead><tr><th>Waktu</th><th>Nama File</th><th>Ukuran</th><th>SHA-256 (16 awal)</th><th>Hasil</th></tr></thead>
+            <tbody><tr><td colspan="5"><div class="loading-block"><div class="spin"></div>Memuat...</div></td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Analisis file lokal, tanpa eksekusi</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/files.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Keamanan Akun — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="account-security">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="key"></span> Account Security Intelligence</h1>
+          <div class="ph-sub">Catat &amp; pantau akun Anda (email utama, media sosial, keuangan, marketplace, komunikasi): status 2FA, kekuatan password, riwayat login yang Anda laporkan, checklist keamanan, dan panduan pemulihan akun.</div>
+        </div>
+        <button class="btn btn-primary" id="btn-acc-add"><span data-icon="plus"></span> Tambah Akun</button>
+      </div>
+
+      <div class="banner bn-danger"><span data-icon="lock"></span><div>
+        <b>Prinsip privasi mutlak:</b> SENTINEL TIDAK PERNAH meminta atau menyimpan password asli, OTP, PIN, maupun recovery code Anda.
+        Pemeriksaan kekuatan password dilakukan di browser Anda sendiri; pemeriksaan kebocoran memakai metode k-anonymity (hanya 5 karakter pertama hash SHA-1 dikirim ke layanan).
+      </div></div>
+
+      <div class="grid grid-32 mb-2">
+        <div class="card">
+          <div class="card-head"><h3>Daftar Akun Terpantau</h3></div>
+          <div class="table-wrap"><table class="table" id="acc-table">
+            <thead><tr><th>Akun</th><th>2FA</th><th>Umur Password</th><th>Review Login</th><th>Status</th><th style="width:110px">Aksi</th></tr></thead>
+            <tbody><tr><td colspan="6"><div class="loading-block"><div class="spin"></div>Memuat...</div></td></tr></tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Ringkasan</h3></div>
+          <div id="acc-summary" class="text-muted small">Memuat...</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mb-2">
+        <div class="card">
+          <div class="card-head"><h3>Penguji Password (lokal, tidak disimpan)</h3></div>
+          <div class="field">
+            <label for="pw-input">Ketik password untuk diuji (tidak dikirim utuh, tidak disimpan)</label>
+            <input type="password" id="pw-input" class="input" placeholder="Uji kekuatan password di sini..." autocomplete="off">
+          </div>
+          <button class="btn btn-primary" id="btn-pw-check"><span data-icon="lock"></span> Uji Password</button>
+          <div id="pw-result" class="mt-2"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Pemeriksa Kebocoran Email</h3></div>
+          <div class="field">
+            <label for="breach-email">Email yang ingin diperiksa</label>
+            <input type="email" id="breach-email" class="input" placeholder="nama@email.com">
+            <div class="hint">Melalui layanan Have I Been Pwned via Supabase Edge Function (butuh HIBP_API_KEY). Password tidak dilibatkan.</div>
+          </div>
+          <button class="btn" id="btn-breach"><span data-icon="database"></span> Periksa Kebocoran</button>
+          <div id="breach-result" class="mt-2"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Panduan Pemulihan Akun</h3></div>
+        <div id="acc-guides"></div>
+      </div>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Tanpa penyimpanan password asli / OTP / PIN</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/security.js"></script>
+</body>
+</html>

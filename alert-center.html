@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Pusat Peringatan — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="alert-center">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="bell"></span> Security Alert Center</h1>
+          <div class="ph-sub">Pusat notifikasi keamanan: Critical Alert, Suspicious Activity, Phishing Alert, Account Security Alert, Network Warning, dan Device Security Warning — lengkap dengan status tindak lanjut.</div>
+        </div>
+        <button class="btn" id="btn-alert-clear"><span data-icon="check"></span> Tandai Semua Diproses</button>
+      </div>
+
+      <div id="alert-stats" class="mb-2"></div>
+
+      <div class="card mb-2">
+        <div class="card-head"><h3>Filter Peringatan</h3></div>
+        <div class="pill-nav">
+          <button class="filter-pill active" data-al-filter="cat=all">Semua kategori</button>
+          <button class="filter-pill" data-al-filter="cat=Phishing Alert">Phishing</button>
+          <button class="filter-pill" data-al-filter="cat=Suspicious Activity">Aktivitas Mencurigakan</button>
+          <button class="filter-pill" data-al-filter="cat=Critical Alert">Kritis</button>
+          <button class="filter-pill" data-al-filter="cat=Account Security Alert">Keamanan Akun</button>
+          <button class="filter-pill" data-al-filter="cat=Network Warning">Jaringan</button>
+          <button class="filter-pill" data-al-filter="cat=Device Security Warning">Perangkat</button>
+          <span class="spacer"></span>
+          <button class="filter-pill active" data-al-filter="status=all">Semua status</button>
+          <button class="filter-pill" data-al-filter="status=open">Belum ditangani</button>
+          <button class="filter-pill" data-al-filter="status=acknowledged">Diproses</button>
+          <button class="filter-pill" data-al-filter="status=resolved">Selesai</button>
+          <span class="spacer"></span>
+          <button class="filter-pill" data-al-filter="sev=critical">Severity: Critical</button>
+          <button class="filter-pill" data-al-filter="sev=high">High</button>
+        </div>
+      </div>
+
+      <div id="alert-list"><div class="card"><div class="loading-block"><div class="spin"></div>Memuat peringatan...</div></div></div>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Peringatan dihasilkan dari modul analisis Anda</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/reports.js"></script>
+</body>
+</html>

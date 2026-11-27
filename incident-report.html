@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ipapi.co https://ipwho.is https://cloudflare-dns.com https://api.pwnedpasswords.com; base-uri 'self'">
+  <title>Laporan Insiden — SENTINEL</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="incident-report">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigasi"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-area">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="page-content" id="page-main">
+      <div class="page-head">
+        <div>
+          <h1><span data-icon="clipboard"></span> Security Incident Report</h1>
+          <div class="ph-sub">Catat kronologi kejadian, jenis ancaman, bukti pendukung, tingkat risiko, dan status penanganan. Setiap laporan dapat diekspor ke PDF untuk keperluan pelaporan resmi (polisi/bank/penyedia layanan).</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btn-ir-excel"><span data-icon="download"></span> Export Excel</button>
+          <button class="btn btn-primary" id="btn-ir-add"><span data-icon="plus"></span> Tambah Laporan</button>
+        </div>
+      </div>
+
+      <div class="grid grid-32 mb-2">
+        <div class="card">
+          <div class="card-head"><h3>Filter &amp; Daftar Insiden</h3>
+            <div class="pill-nav">
+              <button class="filter-pill active" data-ir-status="all">Semua</button>
+              <button class="filter-pill" data-ir-status="open">Terbuka</button>
+              <button class="filter-pill" data-ir-status="in_progress">Ditangani</button>
+              <button class="filter-pill" data-ir-status="resolved">Selesai</button>
+              <span class="spacer"></span>
+              <button class="filter-pill active" data-ir-sev="all">Semua risiko</button>
+              <button class="filter-pill" data-ir-sev="critical">Kritis</button>
+              <button class="filter-pill" data-ir-sev="high">Tinggi</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="table" id="ir-table">
+            <thead><tr><th>Insiden</th><th>Kejadian</th><th>Risiko</th><th>Status</th><th>Bukti</th><th style="width:130px">Aksi</th></tr></thead>
+            <tbody><tr><td colspan="6"><div class="loading-block"><div class="spin"></div>Memuat...</div></td></tr></tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Ringkasan</h3></div>
+          <div id="ir-summary" class="small text-muted">Memuat...</div>
+          <hr class="divider">
+          <h4 class="mb-1">Alur pelaporan resmi (Indonesia)</h4>
+          <ol class="steps small">
+            <li>Simpan bukti (tangkapan layar, nomor rekening, tautan).</li>
+            <li>Blokir kartu/akun melalui hotline resmi bank.</li>
+            <li>Laporkan: Polisi <b>110</b>, aduankonten.id (Komdigi), cekrekening.id.</li>
+            <li>Buat laporan PDF di sini sebagai dokumen pendukung.</li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer"><span data-brand-full>SENTINEL SECURITY INTELLIGENCE</span> v1.0 · Buktikan sebelum laporkan — jangan ubah bukti asli</footer>
+  </div>
+</div>
+
+<div id="toast-zone"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/reports.js"></script>
+</body>
+</html>

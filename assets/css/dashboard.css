@@ -1,0 +1,75 @@
+/* ============================================================
+   SENTINEL — dashboard.css (Command Center)
+   ============================================================ */
+
+.cmd-hero {
+  display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin-bottom: 16px;
+}
+.cmd-status {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background:
+    radial-gradient(500px 220px at 80% -20%, color-mix(in srgb, var(--status-color, var(--cyan)) 16%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--panel), var(--bg-2));
+  padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.cmd-status .cs-label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.cmd-status .cs-state { font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; color: var(--status-color, var(--cyan)); }
+.cmd-status .cs-desc { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 8px; max-width: 240px; }
+.cmd-right { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-content: start; }
+.cmd-right .kpi { min-height: 118px; }
+
+.alert-row {
+  display: flex; gap: 12px; padding: 12px 14px; border: 1px solid var(--border);
+  border-left: 3px solid var(--al-color, var(--muted));
+  border-radius: 11px; background: var(--panel-2); margin-bottom: 9px; align-items: flex-start;
+}
+.alert-row .a-icon {
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--al-color, var(--muted)) 14%, transparent);
+  color: var(--al-color, var(--muted));
+}
+.alert-row .a-icon svg { width: 16px; height: 16px; }
+.alert-row .a-title { font-weight: 600; font-size: .88rem; }
+.alert-row .a-desc { color: var(--text-2); font-size: .8rem; }
+.alert-row .a-meta { font-size: .7rem; color: var(--muted); margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
+.alert-row.unread { background: linear-gradient(90deg, color-mix(in srgb, var(--al-color, var(--muted)) 7%, transparent), var(--panel-2)); }
+
+.qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.qa-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
+  padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text-2); cursor: pointer; transition: .15s;
+}
+.qa-tile:hover { border-color: var(--cyan); color: var(--text); transform: translateY(-2px); text-decoration: none; }
+.qa-tile svg { width: 20px; height: 20px; color: var(--cyan); }
+.qa-tile .qa-t { font-size: .82rem; font-weight: 600; }
+.qa-tile .qa-d { font-size: .7rem; color: var(--muted); }
+
+.score-bars { display: flex; flex-direction: column; gap: 10px; }
+.score-bars .sb-row { display: grid; grid-template-columns: 150px 1fr 44px; gap: 10px; align-items: center; font-size: .82rem; }
+.score-bars .sb-row .sb-name { color: var(--text-2); }
+
+.legends { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: var(--text-2); }
+.legend-item .li-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+.indicator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.indicator {
+  border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px;
+  background: var(--panel-2); display: flex; align-items: center; gap: 9px; font-size: .8rem; color: var(--text-2);
+}
+
+@media (max-width: 1200px) {
+  .cmd-right { grid-template-columns: repeat(2, 1fr); }
+  .indicator-grid { grid-template-columns: repeat(2, 1fr); }
+  .qa-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .cmd-hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cmd-right { grid-template-columns: 1fr; }
+  .indicator-grid, .qa-grid { grid-template-columns: 1fr; }
+  .score-bars .sb-row { grid-template-columns: 105px 1fr 38px; }
+}
